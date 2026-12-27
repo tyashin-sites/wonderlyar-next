@@ -21,7 +21,14 @@ const footerLinks = {
   ],
 };
 
-export async function Footer({ hasBlog = false }: { hasBlog?: boolean }) {
+export async function Footer({
+  hasBlog = false,
+  logoUrl,
+}: {
+  hasBlog?: boolean;
+  /** Brand-kit dark-background logo only: the light one would vanish on this footer. */
+  logoUrl?: string;
+}) {
   const legal = await getLegalConfig();
 
   const productLinks = hasBlog
@@ -35,12 +42,18 @@ export async function Footer({ hasBlog = false }: { hasBlog?: boolean }) {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="mb-4 flex items-center gap-2">
-              <div className="bg-primary flex h-10 w-10 items-center justify-center rounded-2xl">
-                <Sparkles className="text-primary-foreground h-6 w-6" />
-              </div>
-              <span className="font-display text-background text-2xl font-bold">
-                Wonderly<span className="text-primary">AR</span>
-              </span>
+              {logoUrl ? (
+                <img src={logoUrl} alt="WonderlyAR" className="h-11 w-auto max-w-[200px] object-contain" loading="lazy" />
+              ) : (
+                <>
+                  <div className="bg-primary flex h-10 w-10 items-center justify-center rounded-2xl">
+                    <Sparkles className="text-primary-foreground h-6 w-6" />
+                  </div>
+                  <span className="font-display text-background text-2xl font-bold">
+                    Wonderly<span className="text-primary">AR</span>
+                  </span>
+                </>
+              )}
             </Link>
             <p className="text-background/70 mb-4 max-w-sm leading-relaxed">
               Transforming early childhood education with magical AR experiences that spark

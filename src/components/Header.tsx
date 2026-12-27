@@ -16,7 +16,14 @@ const baseNavLinks = [
   { href: '/about', label: 'About Us' },
 ];
 
-export function Header({ hasBlog = false }: { hasBlog?: boolean }) {
+export function Header({
+  hasBlog = false,
+  logoUrl,
+}: {
+  hasBlog?: boolean;
+  /** Brand-kit logo; the built-in mark is the fallback. */
+  logoUrl?: string;
+}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -34,12 +41,18 @@ export function Header({ hasBlog = false }: { hasBlog?: boolean }) {
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="group flex items-center gap-2">
-            <div className="bg-primary shadow-soft group-hover:shadow-medium flex h-10 w-10 items-center justify-center rounded-2xl transition-all duration-300 group-hover:-translate-y-0.5">
-              <Sparkles className="text-primary-foreground h-6 w-6" />
-            </div>
-            <span className="font-display text-foreground text-2xl font-bold">
-              Wonderly<span className="text-primary">AR</span>
-            </span>
+            {logoUrl ? (
+              <img src={logoUrl} alt="WonderlyAR" className="h-11 w-auto max-w-[200px] object-contain" fetchPriority="high" />
+            ) : (
+              <>
+                <div className="bg-primary shadow-soft group-hover:shadow-medium flex h-10 w-10 items-center justify-center rounded-2xl transition-all duration-300 group-hover:-translate-y-0.5">
+                  <Sparkles className="text-primary-foreground h-6 w-6" />
+                </div>
+                <span className="font-display text-foreground text-2xl font-bold">
+                  Wonderly<span className="text-primary">AR</span>
+                </span>
+              </>
+            )}
           </Link>
 
           {/* Desktop Navigation */}
