@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   }
 
   if (!apiKey) {
-    console.log('NEWSLETTER: no TYASHIN_API_KEY available — subscription dropped for', email);
+    console.log('NEWSLETTER: no TYASHIN_API_KEY available — not forwarded');
     return NextResponse.json(
       { ok: false, error: 'Newsletter is not available right now. Please try again later.' },
       { status: 503 }
@@ -45,7 +45,12 @@ export async function POST(request: Request) {
   try {
     const res = await fetch(`${apiUrl}/api/v1/newsletter/public/subscribe`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': apiKey,
+        // Signed by dispatch; lets the platform see the visitor, not this Worker.
+        'X-Tyashin-Visitor': request.headers.get('x-tyashin-visitor') ?? '',
+      },
       body: JSON.stringify({ email, ...(name ? { name } : {}) }),
     });
     const data = (await res.json()) as {
